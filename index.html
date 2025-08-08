@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minecraft Challenge Spinner</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #1d1f1d;
+      color: #fff;
+      text-align: center;
+      padding-top: 40px;
+      background-image: url('https://cdn.wallpapersafari.com/41/44/mP5Eeb.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #000;
+    }
+
+    #wheel {
+      width: 300px;
+      height: 300px;
+      border: 10px solid #00ff00;
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    .challenge {
+      width: 50%;
+      height: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 0%;
+      background-color: rgba(0, 255, 0, 0.3);
+      color: #000;
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 1px 1px #fff;
+      padding: 2px;
+      box-sizing: border-box;
+    }
+
+    #spinBtn {
+      margin-top: 30px;
+      padding: 10px 30px;
+      font-size: 18px;
+      border: none;
+      background-color: #00ff00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #00ff00;
+      cursor: pointer;
+    }
+
+    #spinBtn:active {
+      transform: scale(0.95);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      background: rgba(0,0,0,0.6);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Minecraft Challenge Spinner</h1>
+  <div id="wheel"></div>
+  <button id="spinBtn">Spin!</button>
+  <div id="result"></div>
+
+  <!-- Your custom sound file -->
+  <audio id="spinSound" src="spin-sound.mp3" preload="auto"></audio>
+
+  <script>
+    const challenges = [
+      "Find Diamonds", "Build a Nether Portal", "Defeat the Ender Dragon",
+      "Tame a Wolf", "Find an Ancient City", "Trade with Villagers",
+      "Build a Redstone Contraption", "Get Full Iron Armor", "Build a Treehouse",
+      "Survive a Night Without Weapons", "Fish Until You Get an Enchanted Book",
+      "Make a Cake", "Build a House with Only Dirt", "Visit the End",
+      "Get a Pet Parrot", "Mine 10 Obsidian", "Find a Jungle Biome",
+      "Defeat a Pillager Outpost", "Build a Farm", "Get Elytra", "Craft a Beacon",
+      "Find a Saddle", "Get Level 30 XP", "Build a Lava Trap", "Ride a Strider",
+      "Build a Hidden Base", "Get a Music Disc", "Craft an Enchantment Table",
+      "Catch a Name Tag", "Make a Nether Wart Farm", "Craft a Shield",
+      "Tame a Horse", "Build a Cobblestone Generator", "Get a Totem of Undying",
+      "Find a Mushroom Island", "Enchant a Diamond Sword"
+    ];
+
+    const wheel = document.getElementById('wheel');
+    const spinBtn = document.getElementById('spinBtn');
+    const result = document.getElementById('result');
+    const spinSound = document.getElementById('spinSound');
+
+    let anglePerSlice = 360 / challenges.length;
+
+    challenges.forEach((challenge, i) => {
+      const el = document.createElement('div');
+      el.className = 'challenge';
+      el.style.transform = `rotate(${i * anglePerSlice}deg) skewY(-60deg)`;
+      el.innerText = challenge;
+      wheel.appendChild(el);
+    });
+
+    let isSpinning = false;
+
+    spinBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+
+      isSpinning = true;
+      result.innerText = '';
+      spinSound.play();
+
+      const randIndex = Math.floor(Math.random() * challenges.length);
+      const degrees = 360 * 5 + (360 - randIndex * anglePerSlice);
+
+      wheel.style.transition = 'transform 5s ease-out';
+      wheel.style.transform = `rotate(${degrees}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        result.innerText = `You got: ${challenges[randIndex]}!`;
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
